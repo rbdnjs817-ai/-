@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21153d">
+<title>2027 FIRST SONG PROJECT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+:root{--ink:#fffaff;--muted:#d9cce9;--pink:#ffb7e3;--lav:#c9a7ff;--deep:#21153d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Sans KR',sans-serif;background:radial-gradient(ellipse at 20% 15%,#744b91 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#603c8e 0,transparent 35%),linear-gradient(145deg,#17112f,#30204f 55%,#17132f);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(1px 1px at 10% 20%,white 99%,transparent),radial-gradient(2px 2px at 80% 30%,#ffd9f3 99%,transparent),radial-gradient(1px 1px at 40% 75%,white 99%,transparent),radial-gradient(1px 1px at 70% 90%,white 99%,transparent),radial-gradient(2px 2px at 25% 55%,#e7caff 99%,transparent);background-size:220px 220px,310px 310px,180px 180px,260px 260px,340px 340px}
+.wrap{width:min(100% - 36px,760px);margin:auto;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;color:#f5eaff;font-size:11px;letter-spacing:.18em}
+.logo{font-weight:700}.year{opacity:.7}
+main{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:22px 0 70px}
+.panel{width:100%;text-align:center;padding:clamp(28px,7vw,64px) clamp(20px,6vw,58px);border:1px solid #ffffff27;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #09051866;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#d78cff20;filter:blur(40px);top:-150px;right:-80px}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#f5c9ed;margin-bottom:22px}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(48px,10vw,88px);line-height:.98;letter-spacing:-.04em;margin:0;text-shadow:0 4px 35px #e4a4ff55}
+h1 span{display:block;color:#f5bce7;font-style:italic}
+.subtitle{color:#e3d6f1;font-size:14px;line-height:1.9;margin:25px auto 30px;max-width:420px;font-weight:300}
+.orb{width:118px;height:118px;border-radius:50%;margin:0 auto 26px;background:radial-gradient(circle at 35% 30%,#fff8ff,#f2b6f0 20%,#a77bd4 55%,#5d478a 78%);box-shadow:0 0 35px #d69bff80,0 0 90px #c18aff40;position:relative}
+.orb:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:43px;color:white;text-shadow:0 0 18px white}
+button{border:0;cursor:pointer;font:600 14px 'Noto Sans KR',sans-serif;color:#38234d;background:linear-gradient(100deg,#ffd1ed,#d8c0ff);border-radius:999px;padding:16px 30px;box-shadow:0 8px 30px #d7a8ff35;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:active{transform:scale(.98)}
+.ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+.note{font-size:11px;color:#c9b9dc;margin-top:17px}
+.hidden{display:none!important}
+.step-title{font-family:'DM Serif Display',serif;font-size:clamp(34px,7vw,54px);font-weight:400;margin:0 0 12px}
+.step-desc{color:#dfd2ed;font-size:13px;line-height:1.8;margin:0 auto 28px;max-width:400px}
+.input{width:min(100%,360px);padding:15px 18px;border-radius:14px;border:1px solid #ffffff3b;background:#ffffff12;color:white;text-align:center;font:400 14px 'Noto Sans KR';outline:none;margin:0 auto 18px;display:block}
+.input::placeholder{color:#c8b8d7}.input:focus{border-color:#f4bde9;box-shadow:0 0 0 3px #f4bde91c}
+.result-card{margin:28px auto 24px;padding:28px 18px;border-radius:22px;background:linear-gradient(135deg,#ffffff18,#ffffff08);border:1px solid #ffffff35;max-width:440px}
+.result-label{font-size:10px;letter-spacing:.22em;color:#f4c5e9}
+.song{font-family:'DM Serif Display',serif;font-size:clamp(27px,6vw,42px);line-height:1.15;margin:14px 0 8px}
+.artist{font-size:14px;color:#e8d8f3}
+.message{font-size:13px;line-height:1.9;color:#f0e5f7;margin:20px auto 0;max-width:350px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{min-width:130px}
+footer{text-align:center;color:#a995bf;font-size:10px;letter-spacing:.12em;padding:0 0 26px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#fff;color:#37234b;padding:11px 18px;border-radius:99px;font-size:12px;opacity:0;transition:.25s;z-index:5;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){header{padding:20px 0}.panel{border-radius:24px}.orb{width:96px;height:96px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">✦ FIRST SONG PROJECT</div><div class="year">A NEW BEGINNING · 2027</div></header>
+<main>
+<section class="panel" id="intro">
+  <div class="eyebrow">A LITTLE MAGIC FOR YOUR NEW YEAR</div>
+  <div class="orb"></div>
+  <h1>2027 <span>FIRST SONG</span></h1>
+  <p class="subtitle">새해의 첫 순간, 가장 먼저 듣게 될 노래는 무엇일까요?<br>당신의 2027년을 열어줄 첫 곡을 만나보세요.</p>
+  <button onclick="goTo('nameStep')">나의 첫 곡 만나보기 ✦</button>
+  <div class="note">ONE SONG, ONE NEW BEGINNING</div>
+</section>
+
+<section class="panel hidden" id="nameStep">
+  <div class="eyebrow">LET'S START THE YEAR</div>
+  <div class="orb"></div>
+  <h2 class="step-title">당신의 이름은?</h2>
+  <p class="step-desc">이름을 입력하면 결과에 함께 담아줄게요.<br>이름을 입력하지 않고 넘어가도 괜찮아요.</p>
+  <input class="input" id="userName" maxlength="16" placeholder="이름 또는 별명 (선택)" autocomplete="off">
+  <button onclick="drawSong()">2027 첫 곡 뽑기 ✦</button>
+  <div class="note">당신의 새해를 위한 작은 랜덤 플레이리스트</div>
+</section>
+
+<section class="panel hidden" id="resultStep">
+  <div class="eyebrow">YOUR FIRST SONG OF 2027</div>
+  <div class="orb"></div>
+  <h2 class="step-title" id="greeting">당신의 첫 곡</h2>
+  <p class="step-desc">2027년의 첫 페이지를 장식할 노래가 도착했어요.</p>
+  <div class="result-card">
+    <div class="result-label">✦ YOUR 2027 SOUNDTRACK ✦</div>
+    <div class="song" id="songTitle"></div>
+    <div class="artist" id="songArtist"></div>
+    <p class="message" id="songMessage"></p>
+  </div>
+  <div class="actions">
+    <button onclick="shareResult()">결과 공유하기 ↗</button>
+    <button class="ghost" onclick="drawSong()">다시 뽑기</button>
+  </div>
+  <div class="note">이 노래와 함께 반짝이는 한 해가 되길!</div>
+</section>
+</main>
+<footer>MADE FOR A NEW BEGINNING · 2027</footer>
+</div>
+<div class="toast" id="toast">결과가 복사되었어요!</div>
+<script>
+const songs = [
+ {title:"밤편지",artist:"아이유 (IU)",message:"조용하지만 깊은 마음이 오래도록 빛나는 한 해가 되길 바라요. 서두르지 않아도 괜찮아요. 당신만의 속도로 충분히 아름다운 하루들을 만들어가요."},
+ {title:"Dynamite",artist:"방탄소년단 (BTS)",message:"어디서든 당신답게 반짝일 수 있는 한 해! 작은 순간에도 즐거움을 발견하고, 마음껏 웃으며 에너지를 나눠보세요."},
+ {title:"좋은 날",artist:"아이유 (IU)",message:"기다려온 좋은 날들이 하나씩 찾아오는 한 해가 되길 바라요. 오늘보다 내일 더 많이 웃을 수 있을 거예요."},
+ {title:"여행",artist:"볼빨간사춘기",message:"익숙한 일상에서도 새로운 풍경을 발견하는 한 해. 망설였던 일에 용기 내어 한 걸음 내디뎌봐요."},
+ {title:"Feel My Rhythm",artist:"Red Velvet",message:"일상이 한 편의 영화처럼 특별해지는 한 해가 되길! 당신만의 리듬으로 자유롭게 춤춰보세요."},
+ {title:"Hype Boy",artist:"NewJeans",message:"설렘으로 가득한 새로운 시작! 좋아하는 것들을 마음껏 좋아하고, 새로운 인연과 기회를 반갑게 맞이해요."},
+ {title:"아주 NICE",artist:"세븐틴 (SEVENTEEN)",message:"생각만 해도 기분 좋아지는 순간이 자주 찾아오길 바라요. 예상하지 못한 행운까지 당신 편이 되어줄 거예요."},
+ {title:"밤양갱",artist:"비비 (BIBI)",message:"소소한 행복을 놓치지 않는 한 해가 되길. 달콤한 순간들을 모아 당신만의 특별한 추억으로 만들어봐요."},
+ {title:"건물 사이에 피어난 장미",artist:"H1-KEY",message:"어떤 환경에서도 자신만의 꽃을 피우는 한 해. 지금의 노력은 분명 당신만의 아름다운 결과로 이어질 거예요."},
+ {title:"그라데이션",artist:"10CM",message:"평범한 하루가 조금씩 다채로운 색으로 물드는 한 해. 마음이 향하는 곳을 믿고 천천히 나아가요."},
+ {title:"LOVE DIVE",artist:"IVE",message:"스스로를 더 사랑하고 자신 있게 빛나는 한 해! 새로운 도전을 두려워하지 말고 당신의 가능성에 뛰어들어봐요."},
+ {title:"파이팅 해야지",artist:"부석순 (SEVENTEEN)",message:"힘이 필요한 날에도 다시 일어설 수 있는 에너지가 함께하길. 당신은 생각보다 더 잘 해낼 수 있어요."}
+];
+let currentName = "";
+let currentSong = null;
+function goTo(id){document.querySelectorAll('main .panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function drawSong(){
+ if(document.getElementById('nameStep').classList.contains('hidden')===false){currentName=document.getElementById('userName').value.trim();}
+ let index=Math.floor(Math.random()*songs.length);
+ if(currentSong && songs.length>1){while(songs[index]===currentSong)index=Math.floor(Math.random()*songs.length);}
+ currentSong=songs[index];
+ document.getElementById('greeting').textContent=currentName?`${currentName}의 첫 곡`:'당신의 첫 곡';
+ document.getElementById('songTitle').textContent=currentSong.title;
+ document.getElementById('songArtist').textContent=currentSong.artist;
+ document.getElementById('songMessage').textContent=currentSong.message;
+ goTo('resultStep');
+}
+function resultText(){return `2027 FIRST SONG PROJECT ✦\n${currentName?currentName+'의':''} 2027년 새해 첫 곡\n${currentSong.title} - ${currentSong.artist}\n\n${currentSong.message}\n\n나도 나의 새해 첫 곡을 뽑아보세요!`;}
+async function shareResult(){
+ const text=resultText();
+ if(navigator.share){try{await navigator.share({title:'2027 FIRST SONG PROJECT',text:text,url:location.href});return;}catch(e){}}
+ try{await navigator.clipboard.writeText(text+'\n'+location.href);showToast('결과와 링크를 복사했어요!');}
+ catch(e){showToast('공유 기능을 사용할 수 없어요.');}
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+</script>
+</body>
+</html>
