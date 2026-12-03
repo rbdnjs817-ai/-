@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#263b2c">
-<title>2027 FIRST SONG PROJECT</title>
+<title>2027 NCTDREAM NEW YEAR SONG</title>
+<meta property="og:title" content="2027 NCTDREAM NEW YEAR SONG">
+<meta name="twitter:title" content="2027 NCTDREAM NEW YEAR SONG">
+<meta property="og:description" content="드프들의 2027년 새해 첫 곡은? NCT DREAM의 노래로 새해 첫 곡을 뽑아보세요.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
 :root{--ink:#fbfff8;--muted:#dce8d5;--pink:#d9e9b9;--lav:#f1e4c7;--deep:#263b2c}
@@ -53,7 +56,7 @@ footer{text-align:center;color:#b9cbaa;font-size:10px;letter-spacing:.12em;paddi
   <div class="eyebrow">A LITTLE MAGIC FOR YOUR NEW YEAR</div>
   <div class="orb"></div>
   <h1>2027 <span>FIRST SONG</span></h1>
-  <p class="subtitle">드프들의 2027년 새해곡은?</p>
+  <p class="subtitle">드프들의 2027년 새해 첫 곡은?</p>
   <button onclick="goTo('nameStep')">나의 첫 곡 만나보기 ✦</button>
   <div class="note">ONE SONG, ONE NEW BEGINNING</div>
 </section>
@@ -81,6 +84,7 @@ footer{text-align:center;color:#b9cbaa;font-size:10px;letter-spacing:.12em;paddi
   </div>
   <div class="actions">
     <button onclick="shareResult()">결과 공유하기 ↗</button>
+    <button class="ghost" onclick="shareResultImage()">결과 이미지로 공유하기 ✦</button>
     <button class="ghost" onclick="drawSong()">다시 뽑기</button>
   </div>
   <div class="note">이 노래와 함께 반짝이는 한 해가 되길!</div>
@@ -167,7 +171,7 @@ const songs = [
   {title:"Glitch Mode (Japanese Ver.)", artist:"NCT DREAM", category:"일본어 버전"},
   {title:"Beatbox (English Ver.)", artist:"NCT DREAM", category:"영어 싱글"},
   {title:"Broken Melodies", artist:"NCT DREAM", category:"디지털 싱글 / ISTJ"},
-  {title:"Broken Melodies (JVKE Remix)", artist:"NCT DREAM, JVKE", category:"리믹스"},
+  ,
   {title:"ISTJ", artist:"NCT DREAM", category:"ISTJ"},
   {title:"Yogurt Shake", artist:"NCT DREAM", category:"ISTJ"},
   {title:"Skateboard", artist:"NCT DREAM", category:"ISTJ"},
@@ -183,7 +187,7 @@ const songs = [
   {title:"Carat Cake", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
   {title:"UNKNOWN", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
   {title:"Breathing", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
-  {title:"Smoothie (Arkins Remix)", artist:"NCT DREAM", category:"리믹스"},
+  ,
   {title:"Moonlight", artist:"NCT DREAM", category:"일본 싱글"},
   {title:"Stupid Cupid", artist:"NCT DREAM", category:"일본 싱글"},
   {title:"Welcome To My Paradise", artist:"NCT DREAM", category:"일본 디지털 싱글"},
@@ -230,12 +234,12 @@ const songs = [
 ];
 
 const messages = [
- "좋아하는 마음이 너의 하루를 반짝이게 만드는 한 해가 되길 바라요. NCT DREAM의 노래와 함께 힘차게 시작해요.",
- "기다리던 순간이 천천히 찾아오고, 작은 행복이 오래 머무는 한 해가 되길 바라요.",
- "새로운 도전 앞에서 주저하지 말고 너만의 속도로 나아가요. 언제나 네 편인 노래가 함께할 거예요.",
- "평범한 하루도 특별한 추억으로 바뀌는 한 해! 좋아하는 음악처럼 마음껏 빛나길 바라요.",
- "웃을 일이 더 많아지고, 소중한 사람들과 반짝이는 순간을 많이 만드는 한 해가 되길 바라요.",
- "어떤 날이 찾아와도 너 자신을 믿고 나아가길. 올해의 첫 페이지를 멋지게 열어봐요."
+ "런쥔 ✦ 음악과 무대로 사람들에게 위로와 행복을 전하는 일이 오래도록 계속되길. (인터뷰 발언을 바탕으로 재구성)",
+ "제노 ✦ 드림과 시즈니가 함께할 때 가장 좋은 시너지가 만들어져. 서로에게 힘이 되어 함께 걸어가자. (2023 새해 인터뷰 내용)",
+ "해찬 ✦ 너무 조급해하지 말고, 스스로를 믿으면서 하고 싶은 일에 도전해 봐. (인터뷰 발언을 바탕으로 재구성)",
+ "재민 ✦ 꿈은 크고 확실하게, 목표는 높게 잡고 더 열심히 나아가자. (인터뷰 발언을 바탕으로 재구성)",
+ "천러 ✦ 우리의 노래가 누군가의 일상에 작은 기쁨과 행복을 줄 수 있기를. (인터뷰 발언을 바탕으로 재구성)",
+ "지성 ✦ 두려운 일을 해낼 때 우리의 목소리와 노래가 힘이 되어주길. 함께 즐겨보자. (2023 새해 인터뷰 내용)"
 ];
 
 let currentName = "";
@@ -277,9 +281,62 @@ function drawSong(){
 function resultText(){return `2027 FIRST SONG PROJECT ✦\n${currentName?currentName+'의':''} 2027년 새해 첫 곡\n${currentSong.title} - ${currentSong.artist}\n\n${currentMessage}\n\n나도 나의 새해 첫 곡을 뽑아보세요!`;}
 async function shareResult(){
  const text=resultText();
- if(navigator.share){try{await navigator.share({title:'2027 FIRST SONG PROJECT',text:text,url:location.href});return;}catch(e){}}
+ if(navigator.share){try{await navigator.share({title:'2027 NCTDREAM NEW YEAR SONG',text:text,url:location.href});return;}catch(e){}}
  try{await navigator.clipboard.writeText(text+'\n'+location.href);showToast('결과와 링크를 복사했어요!');}
  catch(e){showToast('공유 기능을 사용할 수 없어요.');}
+}
+
+async function makeResultImage(){
+ const canvas=document.createElement('canvas');
+ canvas.width=1080; canvas.height=1350;
+ const ctx=canvas.getContext('2d');
+ const bg=ctx.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,'#17291f'); bg.addColorStop(.55,'#304b35'); bg.addColorStop(1,'#1b3024');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+ // soft green/champagne glow
+ const glow=ctx.createRadialGradient(540,360,20,540,360,560);
+ glow.addColorStop(0,'rgba(225,239,194,.34)');glow.addColorStop(1,'rgba(225,239,194,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,1080,900);
+ // star flecks
+ for(let i=0;i<95;i++){let x=Math.random()*1080,y=Math.random()*1350,r=Math.random()*2.5+.6;ctx.fillStyle=i%3?'rgba(250,248,225,.65)':'rgba(220,235,190,.8)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+ // card
+ ctx.fillStyle='rgba(246,250,232,.08)';ctx.strokeStyle='rgba(238,244,216,.34)';ctx.lineWidth=3;
+ roundRect(ctx,95,115,890,1120,42);ctx.fill();ctx.stroke();
+ ctx.textAlign='center';
+ ctx.fillStyle='#e6efcc';ctx.font='600 34px sans-serif';ctx.fillText('2027 NCTDREAM NEW YEAR SONG',540,220);
+ ctx.fillStyle='#f1e4c7';ctx.font='500 28px sans-serif';ctx.fillText('드프들의 2027년 새해 첫 곡은?',540,290);
+ // champagne pearl orb
+ const orb=ctx.createRadialGradient(490,390,15,540,420,125);
+ orb.addColorStop(0,'#fffef4');orb.addColorStop(.25,'#f4e8d2');orb.addColorStop(.55,'#d9dfbd');orb.addColorStop(.82,'#aab995');orb.addColorStop(1,'#738768');
+ ctx.fillStyle=orb;ctx.beginPath();ctx.arc(540,420,125,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f5f6e6';ctx.font='500 26px sans-serif';ctx.fillText('✦ YOUR 2027 FIRST SONG ✦',540,625);
+ ctx.fillStyle='#fbfff8';ctx.font='bold 58px sans-serif';
+ wrapCanvasText(ctx,currentSong.title,540,730,790,78);
+ ctx.fillStyle='#dce8d5';ctx.font='38px sans-serif';ctx.fillText(currentSong.artist,540,850);
+ ctx.fillStyle='#e7edcf';ctx.font='30px sans-serif';
+ wrapCanvasText(ctx,currentMessage,540,955,760,48);
+ ctx.fillStyle='rgba(230,239,204,.75)';ctx.font='24px sans-serif';ctx.fillText('나도 새해 첫 곡을 뽑아보세요!',540,1130);
+ ctx.fillStyle='rgba(230,239,204,.55)';ctx.font='20px sans-serif';ctx.fillText(location.href,540,1180);
+ return new Promise(resolve=>canvas.toBlob(blob=>resolve(blob),'image/png'));
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+ const words=String(text).split(' ');let line='';
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;}else line=test;}
+ if(line)ctx.fillText(line,x,y);
+}
+async function shareResultImage(){
+ if(!currentSong){showToast('먼저 새해 첫 곡을 뽑아주세요!');return;}
+ try{
+  const blob=await makeResultImage();
+  const file=new File([blob],'2027-NCTDREAM-NEW-YEAR-SONG.png',{type:'image/png'});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({title:'2027 NCTDREAM NEW YEAR SONG',text:'드프들의 2027년 새해 첫 곡은?',files:[file]});
+  }else{
+   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+   showToast('결과 이미지를 저장했어요! 공유할 때 사진을 첨부해 주세요.');
+  }
+ }catch(e){showToast('이미지 공유가 취소되었거나 지원되지 않아요. 다시 눌러주세요.');}
 }
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
 
