@@ -85,6 +85,7 @@ footer{text-align:center;color:#b9cbaa;font-size:10px;letter-spacing:.12em;paddi
   </div>
   <div class="actions">
     <button onclick="shareResult()">결과 공유하기 ↗</button>
+    <button class="ghost" onclick="shareResultImage()">결과 이미지로 공유하기 ✦</button>
     <button class="ghost" onclick="drawSong()">다시 뽑기</button>
   </div>
   <div class="note">이 노래와 함께 반짝이는 한 해가 되길!</div>
@@ -312,6 +313,99 @@ async function shareResult(){
  catch(e){showToast('공유 기능을 사용할 수 없어요.');}
 }
 
+async function makeResultImage(){
+ const canvas=document.createElement('canvas');
+ canvas.width=1080; canvas.height=1350;
+ const ctx=canvas.getContext('2d');
+ const bg=ctx.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,'#17291f'); bg.addColorStop(.55,'#304b35'); bg.addColorStop(1,'#1b3024');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+ // soft green/champagne glow
+ const glow=ctx.createRadialGradient(540,360,20,540,360,560);
+ glow.addColorStop(0,'rgba(225,239,194,.34)');glow.addColorStop(1,'rgba(225,239,194,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,1080,900);
+ // star flecks
+ for(let i=0;i<95;i++){let x=Math.random()*1080,y=Math.random()*1350,r=Math.random()*2.5+.6;ctx.fillStyle=i%3?'rgba(250,248,225,.65)':'rgba(220,235,190,.8)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+ // card
+ ctx.fillStyle='rgba(246,250,232,.08)';ctx.strokeStyle='rgba(238,244,216,.34)';ctx.lineWidth=3;
+ roundRect(ctx,95,115,890,1120,42);ctx.fill();ctx.stroke();
+ ctx.textAlign='center';
+ ctx.fillStyle='#e6efcc';ctx.font='600 34px sans-serif';ctx.fillText('2027 NCTDREAM NEW YEAR SONG',540,220);
+ ctx.fillStyle='#f1e4c7';ctx.font='500 28px sans-serif';ctx.fillText('드프들의 2027년 새해 첫 곡은?',540,290);
+ // champagne pearl orb
+ const orb=ctx.createRadialGradient(490,390,15,540,420,125);
+ orb.addColorStop(0,'#fffef4');orb.addColorStop(.25,'#f4e8d2');orb.addColorStop(.55,'#d9dfbd');orb.addColorStop(.82,'#aab995');orb.addColorStop(1,'#738768');
+ ctx.fillStyle=orb;ctx.beginPath();ctx.arc(540,420,125,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f5f6e6';ctx.font='500 26px sans-serif';ctx.fillText('✦ YOUR 2027 FIRST SONG ✦',540,625);
+ ctx.fillStyle='#fbfff8';ctx.font='bold 58px sans-serif';
+ wrapCanvasText(ctx,currentSong.title,540,730,790,78);
+ ctx.fillStyle='#dce8d5';ctx.font='38px sans-serif';ctx.fillText(currentSong.artist,540,850);
+ ctx.fillStyle='#e7edcf';ctx.font='30px sans-serif';
+ wrapCanvasText(ctx,`${currentMessage.member} ✦ ${currentMessage.text}`,540,955,760,48);
+ ctx.fillStyle='rgba(230,239,204,.75)';ctx.font='24px sans-serif';ctx.fillText('나도 새해 첫 곡을 뽑아보세요!',540,1130);
+ ctx.fillStyle='rgba(230,239,204,.55)';ctx.font='20px sans-serif';ctx.fillText(location.href,540,1180);
+ return new Promise((resolve,reject)=>{
+  if(!canvas.toBlob){
+   reject(new Error('이 브라우저는 이미지 변환을 지원하지 않습니다.'));
+   return;
+  }
+  canvas.toBlob(blob=>{
+   if(blob){resolve(blob);}
+   else{reject(new Error('Canvas 이미지 변환 실패'));}
+  },'image/png');
+ });
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y);ctx.closePath();}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+ const words=String(text).split(' ');let line='';
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;}else line=test;}
+ if(line)ctx.fillText(line,x,y);
+}
+async function shareResultImage(){
+ if(!currentSong){
+  showToast('먼저 새해 첫 곡을 뽑아주세요!');
+  return;
+ }
+
+ try{
+  const blob=await makeResultImage();
+  if(!blob) throw new Error('이미지 생성에 실패했습니다.');
+
+  const file=new File([blob],'2027-NCTDREAM-NEW-YEAR-SONG.png',{type:'image/png'});
+
+  // 이미지 파일 공유를 지원하는 기기에서는 공유 메뉴를 열어요.
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({
+    title:'2027 NCTDREAM NEW YEAR SONG',
+    text:'드프들의 2027년 새해 첫 곡은?',
+    files:[file]
+   });
+   return;
+  }
+
+  // 파일 공유를 지원하지 않는 브라우저에서는 PNG 파일을 직접 저장해요.
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=file.name;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  // 일부 모바일 브라우저는 클릭 직후 URL을 해제하면 저장이 취소될 수 있어요.
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showToast('결과 이미지를 저장했어요!');
+
+ }catch(e){
+  if(e && e.name==='AbortError'){
+   showToast('이미지 공유를 취소했어요.');
+  }else{
+   console.error('이미지 저장 오류:',e);
+   showToast('이미지 저장에 실패했어요. Chrome에서 다시 시도해 주세요.');
+  }
+ }
+}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
 
 startNewVisit();
