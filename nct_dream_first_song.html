@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21153d">
+<title>2027 FIRST SONG PROJECT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+:root{--ink:#fffaff;--muted:#d9cce9;--pink:#ffb7e3;--lav:#c9a7ff;--deep:#21153d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Sans KR',sans-serif;background:radial-gradient(ellipse at 20% 15%,#744b91 0,transparent 34%),radial-gradient(ellipse at 85% 80%,#603c8e 0,transparent 35%),linear-gradient(145deg,#17112f,#30204f 55%,#17132f);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(1px 1px at 10% 20%,white 99%,transparent),radial-gradient(2px 2px at 80% 30%,#ffd9f3 99%,transparent),radial-gradient(1px 1px at 40% 75%,white 99%,transparent),radial-gradient(1px 1px at 70% 90%,white 99%,transparent),radial-gradient(2px 2px at 25% 55%,#e7caff 99%,transparent);background-size:220px 220px,310px 310px,180px 180px,260px 260px,340px 340px}
+.wrap{width:min(100% - 36px,760px);margin:auto;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;color:#f5eaff;font-size:11px;letter-spacing:.18em}
+.logo{font-weight:700}.year{opacity:.7}
+main{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:22px 0 70px}
+.panel{width:100%;text-align:center;padding:clamp(28px,7vw,64px) clamp(20px,6vw,58px);border:1px solid #ffffff27;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #09051866;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#d78cff20;filter:blur(40px);top:-150px;right:-80px}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#f5c9ed;margin-bottom:22px}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(48px,10vw,88px);line-height:.98;letter-spacing:-.04em;margin:0;text-shadow:0 4px 35px #e4a4ff55}
+h1 span{display:block;color:#f5bce7;font-style:italic}
+.subtitle{color:#e3d6f1;font-size:14px;line-height:1.9;margin:25px auto 30px;max-width:420px;font-weight:300}
+.orb{width:118px;height:118px;border-radius:50%;margin:0 auto 26px;background:radial-gradient(circle at 35% 30%,#fff8ff,#f2b6f0 20%,#a77bd4 55%,#5d478a 78%);box-shadow:0 0 35px #d69bff80,0 0 90px #c18aff40;position:relative}
+.orb:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:43px;color:white;text-shadow:0 0 18px white}
+button{border:0;cursor:pointer;font:600 14px 'Noto Sans KR',sans-serif;color:#38234d;background:linear-gradient(100deg,#ffd1ed,#d8c0ff);border-radius:999px;padding:16px 30px;box-shadow:0 8px 30px #d7a8ff35;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:active{transform:scale(.98)}
+.ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+.note{font-size:11px;color:#c9b9dc;margin-top:17px}
+.hidden{display:none!important}
+.step-title{font-family:'DM Serif Display',serif;font-size:clamp(34px,7vw,54px);font-weight:400;margin:0 0 12px}
+.step-desc{color:#dfd2ed;font-size:13px;line-height:1.8;margin:0 auto 28px;max-width:400px}
+.input{width:min(100%,360px);padding:15px 18px;border-radius:14px;border:1px solid #ffffff3b;background:#ffffff12;color:white;text-align:center;font:400 14px 'Noto Sans KR';outline:none;margin:0 auto 18px;display:block}
+.input::placeholder{color:#c8b8d7}.input:focus{border-color:#f4bde9;box-shadow:0 0 0 3px #f4bde91c}
+.result-card{margin:28px auto 24px;padding:28px 18px;border-radius:22px;background:linear-gradient(135deg,#ffffff18,#ffffff08);border:1px solid #ffffff35;max-width:440px}
+.result-label{font-size:10px;letter-spacing:.22em;color:#f4c5e9}
+.song{font-family:'DM Serif Display',serif;font-size:clamp(27px,6vw,42px);line-height:1.15;margin:14px 0 8px}
+.artist{font-size:14px;color:#e8d8f3}
+.message{font-size:13px;line-height:1.9;color:#f0e5f7;margin:20px auto 0;max-width:350px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{min-width:130px}
+footer{text-align:center;color:#a995bf;font-size:10px;letter-spacing:.12em;padding:0 0 26px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#fff;color:#37234b;padding:11px 18px;border-radius:99px;font-size:12px;opacity:0;transition:.25s;z-index:5;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){header{padding:20px 0}.panel{border-radius:24px}.orb{width:96px;height:96px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">✦ FIRST SONG PROJECT</div><div class="year">A NEW BEGINNING · 2027</div></header>
+<main>
+<section class="panel" id="intro">
+  <div class="eyebrow">A LITTLE MAGIC FOR YOUR NEW YEAR</div>
+  <div class="orb"></div>
+  <h1>2027 <span>FIRST SONG</span></h1>
+  <p class="subtitle">새해의 첫 순간, 가장 먼저 듣게 될 노래는 무엇일까요?<br>당신의 2027년을 열어줄 첫 곡을 만나보세요.</p>
+  <button onclick="goTo('nameStep')">나의 첫 곡 만나보기 ✦</button>
+  <div class="note">ONE SONG, ONE NEW BEGINNING</div>
+</section>
+
+<section class="panel hidden" id="nameStep">
+  <div class="eyebrow">LET'S START THE YEAR</div>
+  <div class="orb"></div>
+  <h2 class="step-title">당신의 이름은?</h2>
+  <p class="step-desc">이름을 입력하면 결과에 함께 담아줄게요.<br>이름을 입력하지 않고 넘어가도 괜찮아요.</p>
+  <input class="input" id="userName" maxlength="16" placeholder="이름 또는 별명 (선택)" autocomplete="off">
+  <button onclick="drawSong()">2027 첫 곡 뽑기 ✦</button>
+  <div class="note">NCT DREAM의 앨범·유닛·OST·일본 발매곡에서 랜덤으로!</div>
+</section>
+
+<section class="panel hidden" id="resultStep">
+  <div class="eyebrow">YOUR FIRST SONG OF 2027</div>
+  <div class="orb"></div>
+  <h2 class="step-title" id="greeting">당신의 첫 곡</h2>
+  <p class="step-desc">2027년의 첫 페이지를 장식할 노래가 도착했어요.</p>
+  <div class="result-card">
+    <div class="result-label">✦ YOUR 2027 SOUNDTRACK ✦</div>
+    <div class="song" id="songTitle"></div>
+    <div class="artist" id="songArtist"></div>
+    <p class="message" id="songMessage"></p>
+  </div>
+  <div class="actions">
+    <button onclick="shareResult()">결과 공유하기 ↗</button>
+    <button class="ghost" onclick="drawSong()">다시 뽑기</button>
+  </div>
+  <div class="note">이 노래와 함께 반짝이는 한 해가 되길!</div>
+</section>
+</main>
+<footer>MADE FOR A NEW BEGINNING · 2027</footer>
+</div>
+<div class="toast" id="toast">결과가 복사되었어요!</div>
+<script>
+const songs = [
+  {title:"Chewing Gum", artist:"NCT DREAM", category:"데뷔 싱글"},
+  {title:"Chewing Gum (Chinese Ver.)", artist:"NCT DREAM", category:"중국어 버전"},
+  {title:"My First and Last", artist:"NCT DREAM", category:"The First"},
+  {title:"My First and Last (Chinese Ver.)", artist:"NCT DREAM", category:"중국어 버전"},
+  {title:"Dunk Shot", artist:"NCT DREAM", category:"The First"},
+  {title:"We Young", artist:"NCT DREAM", category:"We Young"},
+  {title:"La La Love", artist:"NCT DREAM", category:"We Young"},
+  {title:"Walk You Home", artist:"NCT DREAM", category:"We Young"},
+  {title:"My Page", artist:"NCT DREAM", category:"We Young"},
+  {title:"We Young (Chinese Ver.)", artist:"NCT DREAM", category:"중국어 버전"},
+  {title:"Trigger the Fever", artist:"NCT DREAM", category:"FIFA U-20 공식 테마송"},
+  {title:"JOY", artist:"NCT DREAM", category:"SM STATION"},
+  {title:"GO", artist:"NCT DREAM", category:"NCT 2018 EMPATHY"},
+  {title:"We Go Up", artist:"NCT DREAM", category:"We Go Up"},
+  {title:"1, 2, 3", artist:"NCT DREAM", category:"We Go Up"},
+  {title:"Beautiful Time", artist:"NCT DREAM", category:"We Go Up"},
+  {title:"Drippin'", artist:"NCT DREAM", category:"We Go Up"},
+  {title:"Dear DREAM", artist:"NCT DREAM", category:"We Go Up"},
+  {title:"We Go Up (Chinese Ver.)", artist:"NCT DREAM", category:"중국어 버전"},
+  {title:"Hair in the Air", artist:"Yeri, NCT DREAM", category:"애니메이션 OST"},
+  {title:"Best Day Ever", artist:"NCT U (Haechan, Chenle, Jisung)", category:"OST / 프로젝트 유닛"},
+  {title:"사랑한단 뜻이야 (Candle Light)", artist:"NCT DREAM", category:"SM STATION"},
+  {title:"BOOM", artist:"NCT DREAM", category:"We Boom"},
+  {title:"STRONGER", artist:"NCT DREAM", category:"We Boom"},
+  {title:"119", artist:"NCT DREAM", category:"We Boom"},
+  {title:"Bye My First…", artist:"NCT DREAM", category:"We Boom"},
+  {title:"Best Friend", artist:"NCT DREAM", category:"We Boom"},
+  {title:"Dream Run", artist:"NCT DREAM", category:"We Boom"},
+  {title:"Don't Need Your Love", artist:"NCT DREAM, HRVY", category:"콜라보"},
+  {title:"Fireflies", artist:"NCT DREAM", category:"World Scout Foundation 공식곡"},
+  {title:"Up to You", artist:"PRETTYMUCH, NCT DREAM", category:"피처링"},
+  {title:"Ridin'", artist:"NCT DREAM", category:"Reload"},
+  {title:"Quiet Down", artist:"NCT DREAM", category:"Reload"},
+  {title:"7 Days", artist:"NCT DREAM", category:"Reload"},
+  {title:"Love Again", artist:"NCT DREAM", category:"Reload"},
+  {title:"Puzzle Piece", artist:"NCT DREAM", category:"Reload"},
+  {title:"Déjà Vu", artist:"NCT U (NCT DREAM)", category:"NCT 2020 / 유닛"},
+  {title:"Dreaming", artist:"NCT U (NCT DREAM)", category:"NCT 2021 / 유닛"},
+  {title:"Hot Sauce", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Diggity", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Dive Into You", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"My Youth", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Rocket", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Countdown (3, 2, 1)", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"ANL", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Irreplaceable", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Be There For You", artist:"NCT DREAM (Renjun, Haechan, Chenle)", category:"보컬 유닛"},
+  {title:"Rainbow", artist:"NCT DREAM", category:"Hot Sauce"},
+  {title:"Hello Future", artist:"NCT DREAM", category:"Hello Future"},
+  {title:"Bungee", artist:"NCT DREAM", category:"Hello Future"},
+  {title:"Life Is Still Going On", artist:"NCT DREAM", category:"Hello Future"},
+  {title:"Fire Alarm", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Glitch Mode", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Arcade", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"It's Yours", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Teddy Bear", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Replay (내일 봐)", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Saturday Drip", artist:"NCT DREAM (Mark, Jeno, Jaemin, Jisung)", category:"랩 유닛"},
+  {title:"Better Than Gold (지금)", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Drive", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Never Goodbye", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Rewind", artist:"NCT DREAM", category:"Glitch Mode"},
+  {title:"Beatbox", artist:"NCT DREAM", category:"Beatbox"},
+  {title:"To My First", artist:"NCT DREAM", category:"Beatbox"},
+  {title:"Sorry, Heart", artist:"NCT DREAM (Renjun, Haechan, Chenle)", category:"보컬 유닛"},
+  {title:"On the Way", artist:"NCT DREAM", category:"Beatbox"},
+  {title:"Candy", artist:"NCT DREAM", category:"Candy"},
+  {title:"Graduation", artist:"NCT DREAM", category:"Candy"},
+  {title:"Tangerine Love (Favorite)", artist:"NCT DREAM", category:"Candy"},
+  {title:"Take My Breath", artist:"NCT DREAM", category:"Candy"},
+  {title:"Moon", artist:"NCT DREAM", category:"Candy"},
+  {title:"Walk With You", artist:"NCT DREAM", category:"Candy"},
+  {title:"Best Friend Ever", artist:"NCT DREAM", category:"일본 싱글"},
+  {title:"Glitch Mode (Japanese Ver.)", artist:"NCT DREAM", category:"일본어 버전"},
+  {title:"Beatbox (English Ver.)", artist:"NCT DREAM", category:"영어 싱글"},
+  {title:"Broken Melodies", artist:"NCT DREAM", category:"디지털 싱글 / ISTJ"},
+  {title:"Broken Melodies (JVKE Remix)", artist:"NCT DREAM, JVKE", category:"리믹스"},
+  {title:"ISTJ", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Yogurt Shake", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Skateboard", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Blue Wave", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Poison", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"SOS", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Pretzel (♡)", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Starry Night", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"Like We Just Met", artist:"NCT DREAM", category:"ISTJ"},
+  {title:"icantfeelanything", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"Smoothie", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"BOX", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"Carat Cake", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"UNKNOWN", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"Breathing", artist:"NCT DREAM", category:"DREAM( )SCAPE"},
+  {title:"Smoothie (Arkins Remix)", artist:"NCT DREAM", category:"리믹스"},
+  {title:"Moonlight", artist:"NCT DREAM", category:"일본 싱글"},
+  {title:"Stupid Cupid", artist:"NCT DREAM", category:"일본 싱글"},
+  {title:"Welcome To My Paradise", artist:"NCT DREAM", category:"일본 디지털 싱글"},
+  {title:"Rains in Heaven", artist:"NCT DREAM", category:"영어 싱글"},
+  {title:"Hello Future (KENZIE RE:WORKS)", artist:"NCT DREAM", category:"RE:WORKS"},
+  {title:"INTRO : DREAMSCAPE", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"When I'm With You", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Flying Kiss", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"i hate fruits", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"No Escape", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Best of Me", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"YOU (숲)", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Heavenly", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Night Poem", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Off The Wall", artist:"NCT DREAM", category:"DREAMSCAPE"},
+  {title:"Love Me Right", artist:"NCT DREAM", category:"2025 SMTOWN"},
+  {title:"BTTF", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"CHILLER", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"I LIKE IT", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"DREAM TEAM", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"Interlude : Back to Our Paradise", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"나의 소나기 ('Bout You)", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"여름 바람이 불어오면 (That Summer)", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"새벽별 (Miss Me)", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"항해 (Beautiful Sailing)", artist:"NCT DREAM", category:"Go Back To The Future"},
+  {title:"Beat It Up", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"Rush", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"Cold Coffee", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"Butterflies", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"Tempo (0에서 100)", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"TRICKY", artist:"NCT DREAM", category:"Beat It Up"},
+  {title:"The Sun", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Boogie Woogie", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Dream After Dream", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Skydive", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Pressure", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Watch U Watch Me", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Cool for Me", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Tumbler", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Smile for U", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"This Is Your World", artist:"NCT DREAM", category:"DREAM AFTER DREAM"},
+  {title:"Snow Dream 2021", artist:"SMTOWN (Haechan, Chenle, Jisung)", category:"SMTOWN 겨울 프로젝트"},
+  {title:"Marine Turtle", artist:"NCT U (Renjun, Chenle 등)", category:"NCT 2023 유닛"}
+];
+
+const messages = [
+ "좋아하는 마음이 너의 하루를 반짝이게 만드는 한 해가 되길 바라요. NCT DREAM의 노래와 함께 힘차게 시작해요.",
+ "기다리던 순간이 천천히 찾아오고, 작은 행복이 오래 머무는 한 해가 되길 바라요.",
+ "새로운 도전 앞에서 주저하지 말고 너만의 속도로 나아가요. 언제나 네 편인 노래가 함께할 거예요.",
+ "평범한 하루도 특별한 추억으로 바뀌는 한 해! 좋아하는 음악처럼 마음껏 빛나길 바라요.",
+ "웃을 일이 더 많아지고, 소중한 사람들과 반짝이는 순간을 많이 만드는 한 해가 되길 바라요.",
+ "어떤 날이 찾아와도 너 자신을 믿고 나아가길. 올해의 첫 페이지를 멋지게 열어봐요."
+];
+
+let currentName = "";
+let currentSong = null;
+function goTo(id){document.querySelectorAll('main .panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function drawSong(){
+ if(document.getElementById('nameStep').classList.contains('hidden')===false){currentName=document.getElementById('userName').value.trim();}
+ let index=Math.floor(Math.random()*songs.length);
+ if(currentSong && songs.length>1){while(songs[index]===currentSong)index=Math.floor(Math.random()*songs.length);}
+ currentSong=songs[index];
+ document.getElementById('greeting').textContent=currentName?`${currentName}의 첫 곡`:'당신의 첫 곡';
+ document.getElementById('songTitle').textContent=currentSong.title;
+ document.getElementById('songArtist').textContent=currentSong.artist;
+ document.getElementById('songMessage').textContent=messages[Math.floor(Math.random()*messages.length)];
+ goTo('resultStep');
+}
+function resultText(){return `2027 FIRST SONG PROJECT ✦\n${currentName?currentName+'의':''} 2027년 새해 첫 곡\n${currentSong.title} - ${currentSong.artist}\n\n${currentSong.message}\n\n나도 나의 새해 첫 곡을 뽑아보세요!`;}
+async function shareResult(){
+ const text=resultText();
+ if(navigator.share){try{await navigator.share({title:'2027 FIRST SONG PROJECT',text:text,url:location.href});return;}catch(e){}}
+ try{await navigator.clipboard.writeText(text+'\n'+location.href);showToast('결과와 링크를 복사했어요!');}
+ catch(e){showToast('공유 기능을 사용할 수 없어요.');}
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+</script>
+</body>
+</html>
